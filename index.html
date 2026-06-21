@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>카드 던전</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="myCodeBox" class="my-code-box hidden">
+    <span>내 코드</span>
+    <strong id="myCode">0000-0000</strong>
+  </aside>
+
+  <div id="accountBox" class="account-box hidden">
+    <span id="accountNameText">사용자</span>
+    <button id="logoutBtn" type="button">로그아웃</button>
+  </div>
+
+  <button id="menuBtn" class="menu-button hidden" type="button">메뉴</button>
+
+  <main class="app">
+    <section id="loginScreen" class="screen active auth-screen">
+      <div class="auth-stage">
+        <div class="auth-logo">⚔️</div>
+        <h1>카드 던전</h1>
+        <p class="subtitle">계정에 로그인하고 모험을 시작하세요.</p>
+
+        <form id="loginForm" class="auth-form">
+          <label for="loginId">아이디</label>
+          <input
+            id="loginId"
+            maxlength="16"
+            autocomplete="username"
+            placeholder="아이디 입력"
+          >
+
+          <label for="loginPassword">비밀번호</label>
+          <input
+            id="loginPassword"
+            minlength="4"
+            maxlength="30"
+            type="password"
+            autocomplete="current-password"
+            placeholder="비밀번호 입력"
+          >
+
+          <p id="loginMessage" class="auth-message"></p>
+          <button class="primary" type="submit">로그인</button>
+        </form>
+
+        <button id="openSignupBtn" class="text-button" type="button">
+          계정이 없나요? 회원가입
+        </button>
+      </div>
+    </section>
+
+    <section id="signupScreen" class="screen auth-screen">
+      <div class="auth-stage">
+        <div class="auth-logo">🛡️</div>
+        <h2>회원가입</h2>
+        <p class="subtitle">카드 던전에서 사용할 계정을 만드세요.</p>
+
+        <form id="signupForm" class="auth-form">
+          <label for="signupId">아이디</label>
+          <input
+            id="signupId"
+            maxlength="16"
+            autocomplete="username"
+            placeholder="영문·숫자 4~16자"
+          >
+
+          <label for="signupPassword">비밀번호</label>
+          <input
+            id="signupPassword"
+            minlength="4"
+            maxlength="30"
+            type="password"
+            autocomplete="new-password"
+            placeholder="4자 이상"
+          >
+
+          <label for="signupPasswordConfirm">비밀번호 확인</label>
+          <input
+            id="signupPasswordConfirm"
+            minlength="4"
+            maxlength="30"
+            type="password"
+            autocomplete="new-password"
+            placeholder="비밀번호 다시 입력"
+          >
+
+          <p id="signupMessage" class="auth-message"></p>
+          <button class="primary" type="submit">회원가입 완료</button>
+        </form>
+
+        <button id="backToLoginBtn" class="text-button" type="button">
+          로그인 화면으로 돌아가기
+        </button>
+      </div>
+    </section>
+
+    <section id="menuScreen" class="screen">
+      <div class="title-emoji">⚔️</div>
+      <h1>카드 던전</h1>
+      <p class="subtitle">카드를 골라 몬스터를 물리쳐라!</p>
+
+      <div class="menu-actions">
+        <button id="startBtn" class="primary" type="button">게임 시작</button>
+        <button id="friendBtn" type="button">친구 연결</button>
+        <button id="rankBtn" type="button">랭킹 보기</button>
+        <button id="helpBtn" type="button">게임 설명</button>
+      </div>
+    </section>
+
+    <section id="friendScreen" class="screen">
+      <div class="friend-stage">
+        <div class="friend-icon">🤝</div>
+        <h2>친구 연결</h2>
+
+        <div class="connection-panel">
+          <p class="connection-label">내 연결 코드</p>
+          <strong id="friendMyCode" class="large-code">0000-0000</strong>
+          <p id="peerStatus" class="connection-status waiting">
+            연결 기능을 준비하고 있습니다...
+          </p>
+        </div>
+
+        <div class="friend-form">
+          <label for="friendCodeInput">친구 코드</label>
+          <input
+            id="friendCodeInput"
+            maxlength="9"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="1234-5678"
+          >
+          <button id="connectFriendBtn" class="primary" type="button">
+            친구와 연결하기
+          </button>
+
+          <label for="sendGoldInput">보낼 금</label>
+          <input
+            id="sendGoldInput"
+            min="1"
+            step="1"
+            type="number"
+            value="1"
+          >
+          <button id="sendGoldBtn" type="button" disabled>금 보내기</button>
+        </div>
+
+        <p class="friend-money">내 금: <strong id="friendGoldText">0개</strong></p>
+        <p id="transferMessage" class="transfer-message">
+          두 기기에서 게임을 동시에 켜고 연결하세요.
+        </p>
+      </div>
+    </section>
+
+    <section id="nameScreen" class="screen">
+      <div class="name-stage">
+        <div class="name-avatar">🧑‍🚀</div>
+        <h2>용사의 이름을 정하세요</h2>
+        <p>던전에서 사용할 이름을 입력하세요.</p>
+
+        <label class="name-label" for="playerNameInput">용사 이름</label>
+        <input
+          id="playerNameInput"
+          maxlength="12"
+          autocomplete="off"
+          placeholder="이름을 입력하세요"
+        >
+        <p id="nameError" class="name-error hidden">이름을 먼저 입력하세요!</p>
+
+        <button id="nameConfirmBtn" class="primary name-confirm" type="button">
+          이 이름으로 시작
+        </button>
+      </div>
+    </section>
+
+    <section id="jobScreen" class="screen">
+      <h2>직업 선택</h2>
+      <div class="job-grid">
+        <button class="job-card" data-job="warrior" type="button">
+          <span>🛡️</span>
+          <strong>전사</strong>
+          <small>체력 170 · 공격 +6</small>
+        </button>
+        <button class="job-card" data-job="mage" type="button">
+          <span>🔥</span>
+          <strong>마법사</strong>
+          <small>번개 공격 +18</small>
+        </button>
+        <button class="job-card" data-job="rogue" type="button">
+          <span>🗡️</span>
+          <strong>해적</strong>
+          <small>공격 +10 · 점수 1.25배</small>
+        </button>
+      </div>
+    </section>
+
+    <section id="battleScreen" class="screen wide">
+      <header class="battle-header">
+        <strong id="floorText">1층</strong>
+        <span id="turnText">내 턴</span>
+        <span id="moneyText">금 0개 / 은 3개</span>
+        <span id="scoreText">점수 0</span>
+      </header>
+
+      <div class="fighters">
+        <article class="fighter player-box">
+          <div id="playerAvatar" class="avatar">🛡️</div>
+          <h2 id="playerTitle">용사</h2>
+          <div class="hp-track"><div id="playerHpBar" class="hp-bar"></div></div>
+          <p id="playerHpText">HP 170 / 170</p>
+          <div class="tags">
+            <span id="playerShieldTag">방패 없음</span>
+            <span id="playerPoisonTag">독 없음</span>
+          </div>
+        </article>
+
+        <div class="versus">VS</div>
+
+        <article class="fighter enemy-box">
+          <div id="monsterEmoji" class="avatar">👻</div>
+          <h2 id="monsterName">요괴</h2>
+          <div class="hp-track"><div id="monsterHpBar" class="hp-bar enemy"></div></div>
+          <p id="monsterHpText">HP 70 / 70</p>
+          <div class="tags">
+            <span id="enemyAttackText">공격력 12</span>
+            <span id="enemyGoldText">보상 금 22개</span>
+            <span id="enemyShieldTag">방어 없음</span>
+            <span id="enemyPoisonTag">독 없음</span>
+          </div>
+        </article>
+      </div>
+
+      <div id="cardArea" class="card-area"></div>
+
+      <div class="battle-actions">
+        <button id="drawBtn" type="button">은 1개로 새 카드</button>
+        <button id="nextBtn" class="primary hidden" type="button">다음 층</button>
+      </div>
+
+      <section class="log-panel">
+        <div class="log-title">
+          <h3>전투 기록</h3>
+          <button id="clearLogBtn" type="button">기록 지우기</button>
+        </div>
+        <div id="logList"></div>
+      </section>
+    </section>
+
+    <section id="rankScreen" class="screen">
+      <h2>🏆 랭킹</h2>
+      <div id="rankList" class="rank-list"></div>
+      <button id="clearRankBtn" type="button">랭킹 초기화</button>
+    </section>
+
+    <section id="helpScreen" class="screen">
+      <h2>게임 설명</h2>
+      <div class="help-text">
+        <p>1. 직업을 고르고 카드 한 장을 사용합니다.</p>
+        <p>2. 카드를 사용하면 몬스터가 행동합니다.</p>
+        <p>3. 몬스터를 쓰러뜨리고 15층까지 올라가세요.</p>
+        <p>4. 새 카드 뽑기에는 은 1개가 필요합니다.</p>
+        <p>5. 왼쪽의 내 코드는 이 기기에서 계속 유지됩니다.</p>
+        <p>6. 친구 연결은 두 기기가 인터넷에 연결되고 게임을 동시에 켰을 때 작동합니다.</p>
+      </div>
+    </section>
+
+    <section id="endScreen" class="screen">
+      <h2 id="endTitle">게임 오버</h2>
+      <p id="endResult"></p>
+      <div class="menu-actions">
+        <button id="saveRankBtn" class="primary" type="button">랭킹 저장</button>
+        <button id="restartBtn" type="button">메뉴로</button>
+      </div>
+    </section>
+  </main>
+
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js"
+    onerror="this.onerror=null;this.src='https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js'"
+  ></script>
+  <script src="script.js"></script>
+</body>
+</html>
